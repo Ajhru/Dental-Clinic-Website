@@ -188,6 +188,17 @@
 
   <script>
 
+    //  <!-- for popup while user click on service  -->
+    function openService(title, text) {
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalText").innerText = text;
+      document.getElementById("serviceModal").style.display = "flex";
+    }
+
+    function closeService() {
+      document.getElementById("serviceModal").style.display = "none";
+    }
+
 
     function toggleMenu() {
       document.getElementById("navMenu").classList.toggle("show");
@@ -204,7 +215,7 @@
       let service = document.getElementById("service").value;
       let message = document.getElementById("message").value;
 
-      let clinicWhatsApp = "9571060763"; // 🔴 CHANGE THIS to clinic number
+      let clinicWhatsApp = "9571060763"; // CHANGE THIS to clinic number
 
       let text =
         `Hello SmileCare Dental Clinic,%0A%0A` +
@@ -219,9 +230,6 @@
       let url = `https://wa.me/${clinicWhatsApp}?text=${text}`;
       window.open(url, "_blank");
     });
-
-
-
 
 
     //  <!-- for popup while user click on service  -->
